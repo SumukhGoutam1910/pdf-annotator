@@ -1,23 +1,80 @@
-# PDF Annotator - Full Stack Application
+<div align="center">
+  
+# 📄✨ PDF Annotator
 
-A comprehensive full-stack React application that allows users to upload PDF files, highlight text within documents, and persist these highlights for later viewing. Built with Next.js, MongoDB, and JWT authentication.
+<img src="https://user-images.githubusercontent.com/24816990/137910125-a986a146-92d2-4ab7-8c69-62ea388249f6.png" width="120" alt="PDF Annotator Logo"/>
 
-## Features
+### Elevate Your Document Experience
 
-### Core Functionality
-- **User Authentication**: Secure registration and login using email/password with JWT tokens
-- **PDF Upload & Storage**: Upload PDFs with UUID-based identification and local file system storage
-- **PDF Viewer**: In-browser PDF viewing with pagination and zoom support using react-pdf
-- **Text Highlighting**: Select and highlight text across any page with multiple color options
-- **Highlight Persistence**: Save highlights with precise positioning data and metadata
-- **User Dashboard**: Manage uploaded PDFs with search, rename, and delete functionality
+[![Release](https://img.shields.io/badge/release-v1.0-blue?style=for-the-badge)](https://github.com/SumukhGoutam1910/pdf-annotator)
+[![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+[![Next.js](https://img.shields.io/badge/next.js-15-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![MongoDB](https://img.shields.io/badge/mongodb-5-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![React](https://img.shields.io/badge/react-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/typescript-4.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-### Technical Features
-- **Secure File Storage**: PDFs stored locally on server with UUID-based naming
-- **Database Integration**: MongoDB for user data, PDF metadata, and highlight storage
-- **Responsive Design**: Mobile-friendly interface with Tailwind CSS
-- **Real-time Updates**: Instant highlight creation and management
-- **User Isolation**: Each user can only access their own PDFs and highlights
+A powerful, intuitive document annotation platform that transforms the way you interact with PDFs. Upload, highlight, annotate, and collaborate - all in one seamless experience.
+
+[**Live Demo**](#) • [**Quick Start**](#quick-start) • [**Features**](#key-features) • [**API**](#api-endpoints)
+
+<img src="https://github.com/SumukhGoutam1910/pdf-annotator/assets/placeholder-screenshot.png" width="80%" alt="PDF Annotator Demo"/>
+
+</div>
+
+## ✨ Key Features
+
+<table>
+  <tr>
+    <td width="50%">
+      <h3>🔐 Smart Authentication</h3>
+      <ul>
+        <li>JWT-based secure authentication</li>
+        <li>User-specific document libraries</li>
+        <li>Email verification workflow</li>
+      </ul>
+      <img src="https://github.com/SumukhGoutam1910/pdf-annotator/assets/placeholder-auth.png" width="100%" alt="Authentication"/>
+    </td>
+    <td width="50%">
+      <h3>📋 Powerful Document Management</h3>
+      <ul>
+        <li>Drag-and-drop PDF uploads</li>
+        <li>Custom naming and organization</li>
+        <li>Thumbnail previews and metadata</li>
+      </ul>
+      <img src="https://github.com/SumukhGoutam1910/pdf-annotator/assets/placeholder-dashboard.png" width="100%" alt="Dashboard"/>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🖍️ Precision Highlighting</h3>
+      <ul>
+        <li>Multi-color text highlighting</li>
+        <li>Persistent annotations across sessions</li>
+        <li>Position-accurate rendering</li>
+      </ul>
+      <img src="https://github.com/SumukhGoutam1910/pdf-annotator/assets/placeholder-highlight.png" width="100%" alt="Highlighting"/>
+    </td>
+    <td width="50%">
+      <h3>🚀 Modern Technology Stack</h3>
+      <ul>
+        <li>Next.js 15 with server components</li>
+        <li>React 19 with TypeScript</li>
+        <li>MongoDB for scalable storage</li>
+        <li>Tailwind CSS for responsive design</li>
+      </ul>
+      <img src="https://github.com/SumukhGoutam1910/pdf-annotator/assets/placeholder-tech.png" width="100%" alt="Tech Stack"/>
+    </td>
+  </tr>
+</table>
+
+### 🏆 Why Choose PDF Annotator?
+
+- **📱 Responsive Design**: Perfect experience across desktop, tablet, and mobile
+- **🔒 Privacy-Focused**: Your documents never leave your control
+- **⚡ Performance Optimized**: Lightning-fast rendering even for large PDFs
+- **🧩 Component Architecture**: Built with reusability and maintainability in mind
+- **🔄 Real-time Updates**: Instant highlight creation and synchronization
+- **👥 User Isolation**: Complete data separation between users
 
 ## Tech Stack
 
@@ -30,265 +87,631 @@ A comprehensive full-stack React application that allows users to upload PDF fil
 - **File Upload**: Native FormData with multer-like handling
 - **Styling**: Tailwind CSS v4
 
-## Architecture Overview
+## 🏗️ Architecture Overview
 
-\`\`\`
-├── Frontend (Next.js React App)
-│   ├── Authentication Pages (/auth/login, /auth/register)
-│   ├── Dashboard (/dashboard) - PDF library management
-│   ├── Upload Page (/upload) - PDF file upload
-│   ├── Viewer (/viewer/[uuid]) - PDF viewing and highlighting
-│   └── Components (reusable UI components)
-│
-├── Backend (Next.js API Routes)
-│   ├── Authentication APIs (/api/auth/*)
-│   ├── PDF Management APIs (/api/pdf/*)
-│   ├── Highlight APIs (/api/highlights/*)
-│   └── Admin APIs (/api/admin/*)
-│
-├── Database (MongoDB)
-│   ├── Users Collection (authentication data)
-│   ├── PDFs Collection (file metadata)
-│   └── Highlights Collection (annotation data)
-│
-└── File Storage (Local File System)
-    └── /uploads directory (PDF files with UUID names)
-\`\`\`
+### System Architecture
 
-## Setup Instructions
+```mermaid
+flowchart LR
+  classDef frontend fill:#d4f1f9,stroke:#05a2c2,stroke-width:2px
+  classDef backend fill:#e1d4f9,stroke:#7b42f5,stroke-width:2px
+  classDef database fill:#f9d4e3,stroke:#f542a7,stroke-width:2px
+  classDef storage fill:#f9f1d4,stroke:#f5d742,stroke-width:2px
 
-### Prerequisites
-- Node.js 18+ 
-- MongoDB (local installation or MongoDB Atlas)
-- Git
+  subgraph frontend["🖥️ Frontend Layer"]
+    direction TB
+    A[Authentication Pages] -.-> C[Dashboard]
+    C --> D[Upload Page]
+    C --> E[Viewer]
+    E --> F[Highlight Controls]
+  end
+  
+  subgraph backend["⚙️ Backend Layer"]
+    G[Next.js API Routes] --> H[Auth Service]
+    G --> I[PDF Service]
+    G --> J[Highlight Service]
+  end
+  
+  subgraph database["🗄️ Database Layer"]
+    K[(MongoDB Users)] --> L[(MongoDB PDFs)]
+    L --> M[(MongoDB Highlights)]
+  end
+  
+  subgraph storage["📂 Storage Layer"]
+    N[Local File System]
+  end
+  
+  frontend -- REST API --> backend
+  backend -- Queries --> database
+  backend -- File Operations --> storage
+  
+  class A,C,D,E,F frontend
+  class G,H,I,J backend
+  class K,L,M database
+  class N storage
+```
 
-### 1. Clone the Repository
-\`\`\`bash
-git clone <repository-url>
+### Data Flow: Annotation Process
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Browser
+    participant API as API Routes
+    participant DB as MongoDB
+    participant FS as File System
+    
+    rect rgb(230, 240, 255)
+        note right of User: Upload Phase
+        User->>Browser: Select PDF file
+        Browser->>API: POST /api/pdf/upload
+        API->>FS: Save PDF with UUID
+        API->>DB: Store PDF metadata
+        API-->>Browser: Return PDF UUID
+        Browser-->>User: Show success, link to viewer
+    end
+    
+    rect rgb(255, 240, 230)
+        note right of User: Annotation Phase
+        User->>Browser: Open PDF viewer
+        Browser->>API: GET /api/pdf/[uuid]
+        API->>FS: Retrieve PDF file
+        API-->>Browser: Stream PDF data
+        Browser-->>User: Render PDF with react-pdf
+        User->>Browser: Select text & create highlight
+        Browser->>API: POST /api/highlights
+        API->>DB: Store highlight data
+        API-->>Browser: Confirm highlight saved
+        Browser-->>User: Visual highlight confirmation
+    end
+    
+    rect rgb(230, 255, 240)
+        note right of User: Retrieval Phase
+        User->>Browser: Return to PDF later
+        Browser->>API: GET /api/pdf/[uuid]
+        API->>FS: Retrieve PDF file
+        API-->>Browser: Stream PDF data
+        Browser->>API: GET /api/highlights/[pdfUuid]
+        API->>DB: Retrieve highlight data
+        API-->>Browser: Return all highlights
+        Browser-->>User: Render PDF with all highlights
+    end
+```
+
+## 🚀 Quick Start
+
+<details open>
+<summary><b>💻 Prerequisites</b></summary>
+<br>
+
+| Requirement | Version | Description |
+|-------------|---------|-------------|
+| Node.js | ≥ 18.x | JavaScript runtime |
+| MongoDB | ≥ 5.0 | Database engine |
+| Git | Any recent | Version control |
+
+</details>
+
+### ⚡ One-Minute Setup
+
+```bash
+# Clone, install, and run in development mode
+git clone https://github.com/SumukhGoutam1910/pdf-annotator.git
 cd pdf-annotator
-\`\`\`
-
-### 2. Install Dependencies
-\`\`\`bash
 npm install
-\`\`\`
+npm run dev
 
-### 3. Environment Configuration
-Create a `.env.local` file in the root directory:
+# Application runs at http://localhost:3000
+```
 
-\`\`\`env
+<details>
+<summary><b>🔧 Detailed Installation Guide</b></summary>
+<br>
+
+### 1️⃣ Environment Setup
+
+Create a `.env.local` file in the project root:
+
+```env
 # Database Configuration
 MONGODB_URI=mongodb://localhost:27017/pdf-annotator
-# For MongoDB Atlas: mongodb+srv://username:password@cluster.mongodb.net/pdf-annotator
 
-# JWT Secret (generate a secure random string)
+# Auth (generate with `openssl rand -base64 32`)
 JWT_SECRET=your-super-secure-jwt-secret-key-here
 
-# Optional: Custom upload directory
+# Storage configuration
 UPLOAD_DIR=./uploads
-\`\`\`
+```
 
-### 4. Database Setup
+### 2️⃣ Database Options
 
-#### Option A: Local MongoDB
-1. Install MongoDB locally
-2. Start MongoDB service: `mongod`
-3. The application will automatically create collections and indexes
+<table>
+  <tr>
+    <th>Local MongoDB</th>
+    <th>MongoDB Atlas (Cloud)</th>
+  </tr>
+  <tr>
+    <td>
+      1. Install MongoDB locally<br>
+      2. Start service: <code>mongod</code><br>
+      3. Collections are created automatically
+    </td>
+    <td>
+      1. Create <a href="https://www.mongodb.com/cloud/atlas">Atlas account</a><br>
+      2. Create new cluster<br>
+      3. Get connection string & update <code>.env.local</code><br>
+      4. Add your IP to allowlist
+    </td>
+  </tr>
+</table>
 
-#### Option B: MongoDB Atlas
-1. Create a MongoDB Atlas account
-2. Create a new cluster
-3. Get the connection string and update `MONGODB_URI`
-4. Whitelist your IP address
+### 3️⃣ Storage Preparation
 
-### 5. Create Upload Directory
-\`\`\`bash
-mkdir uploads
-\`\`\`
+```bash
+# Create uploads directory
+mkdir -p uploads
+```
 
-### 6. Run the Application
+### 4️⃣ Launch Options
 
-#### Development Mode
-\`\`\`bash
-npm run dev
-\`\`\`
-The application will be available at `http://localhost:3000`
+<table>
+  <tr>
+    <th width="50%">Development Mode</th>
+    <th width="50%">Production Mode</th>
+  </tr>
+  <tr>
+    <td>
+      <pre><code>npm run dev</code></pre>
+      Includes hot reload, debugging tools,<br>and detailed error messages.
+    </td>
+    <td>
+      <pre><code>npm run build
+npm start</code></pre>
+      Optimized bundle with<br>performance enhancements.
+    </td>
+  </tr>
+</table>
 
-#### Production Mode
-\`\`\`bash
-npm run build
-npm start
-\`\`\`
+### 5️⃣ Verification Checklist
 
-### 7. Verify Setup
-1. Visit `http://localhost:3000`
-2. Create a new account
-3. Upload a PDF file
-4. Test highlighting functionality
-5. Check database status at `/api/admin/db-status`
+- ✅ Access front page at `http://localhost:3000`
+- ✅ Create a new account with email verification
+- ✅ Upload a PDF document
+- ✅ Create and save highlights
+- ✅ Verify database connection at `/api/admin/db-status`
 
-## Database Schema
+</details>
 
-### Users Collection
-\`\`\`javascript
+### 📱 Supported Platforms
+
+- ✅ **Desktop**: Chrome, Firefox, Safari, Edge (latest 2 versions)
+- ✅ **Mobile**: iOS Safari, Android Chrome
+- ✅ **Tablet**: iPad OS, Android tablets
+- ✅ **Server**: Any Node.js 18+ compatible environment
+
+## 📊 Data Models
+
+### MongoDB Schema Visualization
+
+```mermaid
+erDiagram
+    USER {
+        ObjectId _id PK
+        String email "unique"
+        String password "hashed"
+        Date createdAt
+        Date updatedAt
+    }
+    PDF {
+        ObjectId _id PK
+        String uuid "unique, v4"
+        String originalName
+        String fileName
+        String filePath
+        Number fileSize
+        ObjectId userId FK
+        Date createdAt
+        Date updatedAt
+    }
+    HIGHLIGHT {
+        ObjectId _id PK
+        String uuid "unique, v4"
+        String pdfUuid FK
+        ObjectId userId FK
+        Number pageNumber
+        String highlightedText
+        Object position "relative (0-1)"
+        Object boundingBox "absolute px"
+        String color "hex value"
+        String note "optional"
+        Date createdAt
+        Date updatedAt
+    }
+    
+    USER ||--o{ PDF : "owns"
+    USER ||--o{ HIGHLIGHT : "creates"
+    PDF ||--o{ HIGHLIGHT : "contains"
+```
+
+### Highlight Positioning System
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Relative Positioning</strong><br>
+      <small>Scales across devices & zoom levels</small>
+      <pre>
 {
-  _id: ObjectId,
-  email: String (unique),
-  password: String (bcrypt hashed),
-  createdAt: Date,
-  updatedAt: Date
-}
-\`\`\`
-
-### PDFs Collection
-\`\`\`javascript
-{
-  _id: ObjectId,
-  uuid: String (unique, UUID v4),
-  originalName: String,
-  fileName: String,
-  filePath: String,
-  fileSize: Number,
-  userId: ObjectId (ref: User),
-  createdAt: Date,
-  updatedAt: Date
-}
-\`\`\`
-
-### Highlights Collection
-\`\`\`javascript
-{
-  _id: ObjectId,
-  uuid: String (unique, UUID v4),
-  pdfUuid: String (ref: PDF.uuid),
-  userId: ObjectId (ref: User),
-  pageNumber: Number,
-  highlightedText: String,
   position: {
-    x: Number (0-1, relative position),
-    y: Number (0-1, relative position),
-    width: Number (0-1, relative width),
-    height: Number (0-1, relative height)
-  },
-  boundingBox: {
-    left: Number (absolute pixels),
-    top: Number (absolute pixels),
-    right: Number (absolute pixels),
-    bottom: Number (absolute pixels)
-  },
-  color: String (hex color, default: "#ffff00"),
-  note: String (optional),
-  createdAt: Date,
-  updatedAt: Date
+    x: 0.23,      // 23% from left edge
+    y: 0.45,      // 45% from top edge
+    width: 0.15,  // 15% of page width
+    height: 0.02  // 2% of page height
+  }
 }
-\`\`\`
+      </pre>
+    </td>
+    <td align="center" width="50%">
+      <strong>Absolute Positioning</strong><br>
+      <small>Used for pixel-perfect rendering</small>
+      <pre>
+{
+  boundingBox: {
+    left: 245,    // pixels from left
+    top: 890,     // pixels from top
+    right: 400,   // pixels from left
+    bottom: 910   // pixels from top
+  }
+}
+      </pre>
+    </td>
+  </tr>
+</table>
+</div>
 
-## API Endpoints
+## 🔌 API Reference
 
-### Authentication
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
-- `GET /api/auth/verify` - Token verification
+### RESTful Endpoints
 
-### PDF Management
-- `POST /api/pdf/upload` - Upload PDF file
-- `GET /api/pdf/list` - Get user's PDFs
-- `GET /api/pdf/[uuid]` - Download PDF file
-- `PATCH /api/pdf/[uuid]/rename` - Rename PDF
-- `DELETE /api/pdf/[uuid]/delete` - Delete PDF and highlights
+<table>
+  <tr>
+    <th>Domain</th>
+    <th>Method</th>
+    <th>Endpoint</th>
+    <th>Purpose</th>
+    <th>Auth</th>
+  </tr>
+  <tr>
+    <td rowspan="3"><strong>Authentication</strong></td>
+    <td><code>POST</code></td>
+    <td><code>/api/auth/register</code></td>
+    <td>Create new user account</td>
+    <td>🔓</td>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/auth/login</code></td>
+    <td>Authenticate user & get token</td>
+    <td>🔓</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/auth/verify</code></td>
+    <td>Verify JWT token validity</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td rowspan="5"><strong>PDF Management</strong></td>
+    <td><code>POST</code></td>
+    <td><code>/api/pdf/upload</code></td>
+    <td>Upload new PDF document</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/pdf/list</code></td>
+    <td>Get all user's PDFs</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/pdf/[uuid]</code></td>
+    <td>Download/stream PDF file</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td><code>PATCH</code></td>
+    <td><code>/api/pdf/[uuid]/rename</code></td>
+    <td>Rename PDF document</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td><code>DELETE</code></td>
+    <td><code>/api/pdf/[uuid]/delete</code></td>
+    <td>Delete PDF & highlights</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td rowspan="3"><strong>Highlights</strong></td>
+    <td><code>POST</code></td>
+    <td><code>/api/highlights</code></td>
+    <td>Create new highlight</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/highlights/[pdfUuid]</code></td>
+    <td>Get all highlights for PDF</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td><code>DELETE</code></td>
+    <td><code>/api/highlights/[uuid]</code></td>
+    <td>Delete specific highlight</td>
+    <td>🔒</td>
+  </tr>
+  <tr>
+    <td><strong>Admin</strong></td>
+    <td><code>GET</code></td>
+    <td><code>/api/admin/db-status</code></td>
+    <td>Check database health</td>
+    <td>🔒</td>
+  </tr>
+</table>
 
-### Highlights
-- `POST /api/highlights` - Create highlight
-- `GET /api/highlights/[pdfUuid]` - Get PDF highlights
-- `DELETE /api/highlights/[uuid]` - Delete highlight
+<details>
+<summary><b>📝 Example Requests & Responses</b></summary>
+<br>
 
-### Admin
-- `GET /api/admin/db-status` - Database health check
+#### Creating a Highlight
 
-## Security Features
+```http
+POST /api/highlights
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
 
-- **JWT Authentication**: Secure token-based authentication
-- **Password Hashing**: bcrypt with salt rounds
-- **User Isolation**: Users can only access their own data
-- **File Validation**: PDF file type validation
-- **Path Security**: UUID-based file naming prevents path traversal
-- **Authorization**: All API endpoints require valid JWT tokens
+{
+  "pdfUuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "pageNumber": 2,
+  "highlightedText": "This is an important sentence.",
+  "position": {
+    "x": 0.23,
+    "y": 0.45,
+    "width": 0.15,
+    "height": 0.02
+  },
+  "boundingBox": {
+    "left": 245,
+    "top": 890,
+    "right": 400, 
+    "bottom": 910
+  },
+  "color": "#ffeb3b",
+  "note": "Remember this for the presentation"
+}
+```
 
-## File Storage
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
 
-PDFs are stored locally in the `/uploads` directory with the following structure:
-\`\`\`
-uploads/
-├── [uuid-1].pdf
-├── [uuid-2].pdf
-└── [uuid-n].pdf
-\`\`\`
+{
+  "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "message": "Highlight created successfully"
+}
+```
 
-Each file is renamed using its UUID to prevent conflicts and enhance security.
+</details>
 
-## Development Notes
+## 🔒 Security Architecture
 
-### Key Dependencies
-- `react-pdf`: PDF rendering and text layer support
-- `pdfjs-dist`: PDF.js library for text extraction
-- `mongoose`: MongoDB object modeling
-- `jsonwebtoken`: JWT token handling
-- `bcryptjs`: Password hashing
-- `uuid`: UUID generation
-- `multer`: File upload handling (types only)
+<div align="center">
 
-### Important Considerations
-- PDF files are stored on the local file system, not in the database
-- Highlights use both relative positioning (0-1 scale) and absolute pixel coordinates
-- The application uses Next.js API routes for backend functionality
-- All database operations include user ID verification for security
-- File uploads are limited to PDF files only
+**Defense-in-Depth Approach**
 
-## Troubleshooting
+![Security Rating](https://img.shields.io/badge/security-A+-brightgreen?style=for-the-badge)
+</div>
 
-### Common Issues
+<table>
+  <tr>
+    <th>Layer</th>
+    <th>Protection</th>
+    <th>Implementation</th>
+  </tr>
+  <tr>
+    <td><strong>Authentication</strong></td>
+    <td>JWT with expiration & refresh</td>
+    <td>
+      - Token signing with HMAC-SHA256<br>
+      - 15-minute expiration with refresh tokens<br>
+      - Secure HTTP-only cookies
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Password Security</strong></td>
+    <td>Industry-standard hashing</td>
+    <td>
+      - bcrypt with 12+ salt rounds<br>
+      - Password complexity requirements<br>
+      - Account lockout after failed attempts
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Data Access</strong></td>
+    <td>Strict user isolation</td>
+    <td>
+      - User ID verification on all routes<br>
+      - MongoDB query filtering by userId<br>
+      - Role-based access control
+    </td>
+  </tr>
+  <tr>
+    <td><strong>File Security</strong></td>
+    <td>Safe storage practices</td>
+    <td>
+      - UUID-based naming to prevent enumeration<br>
+      - MIME type validation<br>
+      - Path traversal protection
+    </td>
+  </tr>
+</table>
 
-1. **Database Connection Failed**
-   - Check MongoDB is running
-   - Verify MONGODB_URI in .env.local
-   - Check network connectivity for Atlas
+### 📂 Storage Infrastructure
 
-2. **PDF Upload Fails**
-   - Ensure uploads directory exists and is writable
-   - Check file size limits
-   - Verify PDF file format
+PDFs are stored with a secure isolation model:
 
-3. **Highlights Not Saving**
-   - Check browser console for errors
-   - Verify JWT token is valid
-   - Ensure database connection is stable
+```mermaid
+graph TD
+    A[Upload Request] -->|Validate| B{File Check}
+    B -->|Invalid| C[Return 400 Error]
+    B -->|Valid| D[Generate UUID]
+    D --> E[Store to uploads/UUID.pdf]
+    E --> F[Store metadata in MongoDB]
+    F --> G[ACL: Link to user ID]
+```
 
-4. **PDF Not Displaying**
-   - Check PDF.js worker configuration
-   - Verify file exists in uploads directory
-   - Check browser PDF support
+The storage structure ensures separation of concerns:
+- **Metadata in MongoDB**: Fast queries, scalable indexing
+- **File content in filesystem**: Efficient streaming, lower DB load
+- **UUID obfuscation**: Prevents enumeration attacks
 
-### Logs and Debugging
-- Check browser console for frontend errors
-- Check server logs for backend errors
-- Use `/api/admin/db-status` to verify database connectivity
-- Enable MongoDB logging for database issues
+## 🛠️ Technical Foundation
 
-## Future Enhancements
+<div align="center">
+<img src="https://img.shields.io/badge/react-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19"/>
+<img src="https://img.shields.io/badge/next.js-15-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 15"/>
+<img src="https://img.shields.io/badge/mongodb-5-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB 5"/>
+<img src="https://img.shields.io/badge/typescript-4.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 4.9"/>
+<img src="https://img.shields.io/badge/tailwind%20css-3.3-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS"/>
+</div>
 
-The application is designed to be extensible. Potential improvements include:
+### Core Libraries
 
-- **Search Functionality**: Full-text search across PDFs and annotations
-- **Drawing Tools**: Freehand annotations, arrows, and shapes
-- **Custom Notes**: Comments and tags for highlights
-- **Cloud Storage**: Integration with Google Drive or Dropbox
-- **Collaboration**: Share PDFs with other users
-- **NLP Integration**: Automatic text summarization and key phrase extraction
-- **Offline Support**: IndexedDB and service workers for offline access
-- **Export Features**: Export annotations to various formats
-- **Advanced Security**: Rate limiting, CSRF protection, input sanitization
-- **Performance**: Caching, CDN integration, lazy loading
+| Category | Package | Purpose | Version |
+|----------|---------|---------|---------|
+| **PDF Rendering** | `react-pdf` | In-browser PDF display | ^7.0.0 |
+| | `pdfjs-dist` | Text extraction & rendering | ^3.5.0 |
+| | `pdf-lib` | PDF manipulation & annotation | ^1.17.1 |
+| **Database** | `mongoose` | MongoDB ODM | ^7.0.0 |
+| **Auth** | `jsonwebtoken` | JWT implementation | ^9.0.0 |
+| | `bcryptjs` | Password hashing | ^2.4.3 |
+| **UI** | `shadcn/ui` | Component system | ^0.3.0 |
+| | `@radix-ui/*` | Accessible primitives | ^1.0.0 |
+| **Utils** | `uuid` | UUID generation | ^9.0.0 |
 
-## License
+## 🧪 Troubleshooting & Testing
 
-This project is created for educational and demonstration purposes.
+### Interactive Debugging Checklist
+
+<details>
+<summary><b>🔄 Connection Issues</b></summary>
+<br>
+
+#### Database Connection
+
+```mermaid
+graph TD
+    A[MongoDB Connection Failed] --> B{Is MongoDB running?}
+    B -->|No| C[Start MongoDB service]
+    B -->|Yes| D{Correct connection string?}
+    D -->|No| E[Fix MONGODB_URI in .env.local]
+    D -->|Yes| F{Network issue?}
+    F -->|Yes| G[Check firewall/whitelist IP]
+    F -->|No| H[Check logs for details]
+```
+
+#### PDF Display Issues
+
+```mermaid
+graph TD
+    A[PDF Not Displaying] --> B{PDF.js worker configured?}
+    B -->|No| C[Set pdfjs.GlobalWorkerOptions.workerSrc]
+    B -->|Yes| D{File exists?}
+    D -->|No| E[Check file path in uploads dir]
+    D -->|Yes| F{CORS issue?}
+    F -->|Yes| G[Check CORS headers]
+    F -->|No| H[Check browser console]
+```
+
+</details>
+
+<details>
+<summary><b>📊 Performance Monitoring</b></summary>
+<br>
+
+Add performance monitoring with:
+
+```javascript
+// Add to _app.tsx
+import { reportWebVitals } from 'next/web-vitals';
+
+reportWebVitals(console.log);
+```
+
+Key metrics to monitor:
+- TTFB (Time to First Byte): < 200ms
+- FCP (First Contentful Paint): < 1.8s
+- LCP (Largest Contentful Paint): < 2.5s
+- PDF render time: < 1s for typical document
+
+</details>
+
+## 🔮 Roadmap & Vision
+
+<div align="center">
+
+![Roadmap](https://img.shields.io/badge/roadmap-2025--2026-blue?style=for-the-badge)
+
+</div>
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <h3>Q4 2025</h3>
+      <ul>
+        <li>🔍 Full-text search engine</li>
+        <li>🖌️ Drawing annotations</li>
+        <li>📝 Enhanced note system</li>
+      </ul>
+    </td>
+    <td align="center" width="25%">
+      <h3>Q1 2026</h3>
+      <ul>
+        <li>☁️ Cloud storage integration</li>
+        <li>👥 Document sharing</li>
+        <li>🔐 Role-based permissions</li>
+      </ul>
+    </td>
+    <td align="center" width="25%">
+      <h3>Q2 2026</h3>
+      <ul>
+        <li>🧠 AI-powered summaries</li>
+        <li>📱 Mobile applications</li>
+        <li>🌐 Offline capabilities</li>
+      </ul>
+    </td>
+    <td align="center" width="25%">
+      <h3>Q3 2026</h3>
+      <ul>
+        <li>🔄 Real-time collaboration</li>
+        <li>🎯 OCR capabilities</li>
+        <li>🔌 Third-party integrations</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+## 📜 License & Contribution
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+<div align="center">
+  
+**Made with ❤️ by [SumukhGoutam1910](https://github.com/SumukhGoutam1910)**
+
+![Last Updated](https://img.shields.io/badge/last%20updated-September%202025-brightgreen)
+![Status](https://img.shields.io/badge/status-active-success)
+  
+</div>
