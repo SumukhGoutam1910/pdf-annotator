@@ -28,17 +28,8 @@ export async function GET(request: NextRequest, context: { params: Promise<{ uui
       return NextResponse.json({ message: "PDF not found" }, { status: 404 })
     }
 
-    // Read and return the PDF file
-    const fileBuffer = await readFile(pdfDoc.filePath)
-    // Convert Buffer to Uint8Array for NextResponse
-    const uint8Array = new Uint8Array(fileBuffer)
-
-    return new NextResponse(uint8Array, {
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `inline; filename="${pdfDoc.originalName}"`,
-      },
-    })
+    // Redirect to Cloudinary URL
+    return NextResponse.redirect(pdfDoc.fileUrl)
   } catch (error) {
     console.error("PDF retrieval error:", error)
     return NextResponse.json({ message: "Internal server error" }, { status: 500 })

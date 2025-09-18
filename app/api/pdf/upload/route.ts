@@ -1,7 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { writeFile, mkdir } from "fs/promises"
-import { existsSync } from "fs"
-import path from "path"
+import { uploadPDFToCloudinary } from "@/lib/cloudinary"
 import jwt from "jsonwebtoken"
 import { v4 as uuidv4 } from "uuid"
 import { connectDB } from "@/lib/mongodb"
@@ -35,27 +33,28 @@ export async function POST(request: NextRequest) {
     // Generate UUID for the PDF
     const pdfId = uuidv4()
     const fileName = `${pdfId}.pdf`
-
-    // Create uploads directory if it doesn't exist
-    const uploadsDir = path.join(process.cwd(), "uploads")
-    if (!existsSync(uploadsDir)) {
-      await mkdir(uploadsDir, { recursive: true })
-    }
-
-    // Save file to local storage
-    const filePath = path.join(uploadsDir, fileName)
     const bytes = await file.arrayBuffer()
     const buffer = Buffer.from(bytes)
-    await writeFile(filePath, buffer)
+    // Upload to Cloudinary
+    const cloudinaryResult = await uploadPDFToCloudinary(buffer, fileName) as { secure_url?: string, url?: string }
+    if (!cloudinaryResult || !cloudinaryResult.secure_url) {
+      return NextResponse.json({ message: "Cloudinary upload failed" }, { status: 500 })
+    }
 
     await connectDB()
+
+    // Safely get the Cloudinary file URL
+    const fileUrl = (cloudinaryResult as any)?.secure_url || (cloudinaryResult as any)?.url
+    if (!fileUrl) {
+      return NextResponse.json({ message: "Cloudinary upload failed: no file URL returned" }, { status: 500 })
+    }
 
     // Save PDF metadata to database
     const pdfDoc = await PDF.create({
       uuid: pdfId,
       originalName: file.name,
       fileName: fileName,
-      filePath: filePath,
+      fileUrl,
       fileSize: file.size,
       userId: userId,
     })
