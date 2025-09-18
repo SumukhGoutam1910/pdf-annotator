@@ -57,36 +57,62 @@ export function PDFUpload({ onUploadSuccess }: PDFUploadProps) {
   }
 
   const handleUpload = async () => {
-    if (!file) return
+    if (!file) {
+      console.warn("No file selected for upload.");
+      return;
+    }
 
-    setUploading(true)
-    setUploadProgress(0)
-    setError("")
+    setUploading(true);
+    setUploadProgress(0);
+    setError("");
 
     try {
-      const formData = new FormData()
-      formData.append("file", file)
+      console.log("Preparing upload for file:", file);
+      const formData = new FormData();
+      formData.append("file", file);
 
-      const token = localStorage.getItem("token")
+      const token = localStorage.getItem("token");
+      console.log("Using token:", token);
+      console.log("Sending POST request to /api/pdf/upload");
       const response = await fetch("/api/pdf/upload", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
         },
         body: formData,
-      })
+      });
 
-      const data = await response.json()
+      console.log("Received response:", response);
+      let data = {};
+      try {
+        data = await response.json();
+        console.log("Response JSON:", data);
+      } catch (jsonErr) {
+        console.error("Failed to parse response JSON:", jsonErr);
+      }
 
       if (response.ok) {
-        setUploadProgress(100)
+        setUploadProgress(100);
+        const result = data as { pdf?: { uuid?: string }; message?: string };
         if (onUploadSuccess) {
-          onUploadSuccess(data.pdf)
+          if (result.pdf) {
+            onUploadSuccess(result.pdf);
+          } else {
+            console.warn("Upload response missing 'pdf' field:", result);
+            onUploadSuccess(undefined);
+          }
         } else {
-          router.push(`/viewer/${data.pdf.uuid}`)
+          if (result.pdf && result.pdf.uuid) {
+            router.push(`/viewer/${result.pdf.uuid}`);
+          } else {
+            console.warn("Upload response missing 'pdf' or 'uuid':", result);
+          }
         }
       } else {
-        setError(data.message || "Upload failed")
+        const result = data as { message?: string };
+        const errorMsg = typeof result.message === "string" ? result.message : "Upload failed";
+        setError(errorMsg);
+        console.error("Upload failed:", errorMsg, result);
       }
     } catch (err) {
       setError("Network error. Please try again.")
